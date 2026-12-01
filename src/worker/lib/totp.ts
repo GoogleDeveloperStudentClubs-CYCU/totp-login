@@ -1,10 +1,8 @@
-// RFC 6238 TOTP：HMAC-SHA1、6 位數、30 秒週期
 export const PERIOD = 30;
 const DIGITS = 6;
 const BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
 export function base32Decode(input: string): Uint8Array<ArrayBuffer> {
-	// Google 顯示的金鑰是小寫、每 4 字一組空白
 	const clean = input.replace(/[\s=-]/g, "").toUpperCase();
 	const out: number[] = [];
 	let bits = 0;

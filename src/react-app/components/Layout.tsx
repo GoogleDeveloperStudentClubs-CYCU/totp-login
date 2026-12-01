@@ -25,7 +25,6 @@ export function Layout({ children }: { children: ReactNode }) {
 	);
 }
 
-/** 單一訊息頁（404、錯誤、未授權）共用的版面 */
 export function MessageCard({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
 	return (
 		<Layout>

@@ -1,4 +1,3 @@
-// 依 Google Sign-In 品牌規範：標準 G 標誌、白底灰框（深色模式為深底）、圓角膠囊
 export function GoogleButton() {
 	return (
 		<a

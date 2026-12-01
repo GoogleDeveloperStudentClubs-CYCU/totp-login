@@ -1,6 +1,5 @@
 export type ToastMsg = { text: string; id: number } | null;
 
-// 永遠渲染 aria-live 區域，訊息變動時螢幕閱讀器才會念出
 export function Toast({ toast }: { toast: ToastMsg }) {
 	return (
 		<div aria-live="polite" role="status">

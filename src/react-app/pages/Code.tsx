@@ -8,7 +8,6 @@ import { TARGET_ACCOUNT } from "../config";
 import { useFetch, type Me } from "../hooks/useFetch";
 
 const PERIOD = 30;
-/** 自動更新上限，超過就暫停，避免頁面掛著不關 */
 const AUTO_REFRESH_MS = 5 * 60_000;
 
 type CodeData = { code: string; expiresAt: number };
@@ -70,7 +69,6 @@ export default function Code() {
 		[navigate],
 	);
 
-	// 每 250ms 更新倒數；週期結束時自動重抓（不寫紀錄），超過 5 分鐘就暫停
 	useEffect(() => {
 		if (phase !== "active") return;
 		const id = setInterval(() => {

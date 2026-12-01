@@ -32,7 +32,7 @@ auth.get("/callback", async (c) => {
 	const saved = await verifyToken<OAuthState>(getCookie(c, COOKIE.oauth), c.env.SESSION_SECRET, "oauth");
 	clearCookie(c, COOKIE.oauth, OAUTH_PATH);
 
-	if (error) return c.redirect("/", 302); // 使用者在 Google 頁面取消
+	if (error) return c.redirect("/", 302);
 	if (!code || !state || !saved || state !== saved.state) return c.redirect("/error", 302);
 
 	let user;

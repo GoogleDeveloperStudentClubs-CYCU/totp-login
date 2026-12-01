@@ -1,8 +1,5 @@
-# 複製成 .dev.vars（已被 .gitignore 忽略）後填入。正式環境改用 `wrangler secret put <NAME>`。
 APP_URL=http://localhost:5173
 GOOGLE_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 GOOGLE_CLIENT_SECRET=
-# 社團帳號的 Base32 TOTP 金鑰（Google 顯示的格式可直接貼，空白會自動忽略）
 TOTP_SECRET=
-# 至少 32 bytes 隨機值：openssl rand -base64 48
 SESSION_SECRET=

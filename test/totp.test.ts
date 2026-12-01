@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { base32Decode, totp } from "../src/worker/lib/totp";
 
-// RFC 6238 Appendix B（SHA1），金鑰為 ASCII "12345678901234567890"。
-// RFC 給的是 8 位數；6 位數就是同一個值取後 6 位。
 const SECRET = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
 const VECTORS: [number, string][] = [
 	[59, "94287082"],

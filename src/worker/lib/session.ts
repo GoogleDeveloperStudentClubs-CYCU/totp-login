@@ -5,7 +5,6 @@ import { SESSION_TTL_HOURS } from "../config";
 
 export type Session = { email: string; name: string; picture: string };
 
-/** 同一把 SESSION_SECRET 簽三種 token，用 aud 區分用途，避免互相冒用 */
 type Purpose = "session" | "oauth" | "denied";
 
 export const COOKIE = { session: "session", oauth: "oauth", denied: "denied" } as const;

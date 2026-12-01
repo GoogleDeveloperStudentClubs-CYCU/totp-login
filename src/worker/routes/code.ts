@@ -9,7 +9,6 @@ const code = new Hono<{ Bindings: Env }>();
 code.get("/code", async (c) => {
 	const session = await getSession(c);
 	if (!session) return c.json({ error: "尚未登入" }, 401);
-	// 每次都重新比對，從白名單移除並部署後立即失效
 	if (!isAllowed(session.email)) return c.json({ error: "此帳號不在白名單內" }, 403);
 
 	const { success } = await c.env.CODE_LIMITER.limit({ key: session.email.toLowerCase() });

@@ -49,7 +49,6 @@ export async function exchangeCode(env: Env, code: string, verifier: string): Pr
 	return body.id_token;
 }
 
-/** 驗證 id_token 的簽章、iss、aud、exp、nonce、email_verified */
 export async function verifyIdToken(idToken: string, clientId: string, nonce: string, keys: JWTVerifyGetKey = JWKS) {
 	const { payload } = await jwtVerify(idToken, keys, { issuer: ISSUERS, audience: clientId });
 	if (payload.nonce !== nonce) throw new Error("Nonce mismatch");
