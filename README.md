@@ -1,6 +1,6 @@
 <div align=center>
 
-# GDG CYCU Google TOTP Authenication
+# Google TOTP Authenication
 
 TOTP web: [auth.gdg-cycu.org](https://auth.gdg-cycu.org)
 
